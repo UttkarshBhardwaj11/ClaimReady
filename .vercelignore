@@ -7,6 +7,3 @@ node_modules
 .next
 .vercel
 *.log
-scripts/test-api.mjs
-scripts/test-edge-cases.mjs
-scripts/cleanup-test-reviews.mjs
