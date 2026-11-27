@@ -4,7 +4,8 @@ import assert from "node:assert/strict";
 import { readEnvFile } from "./env.mjs";
 
 const PORT = Number(process.env.SMOKE_PORT ?? 3100);
-const BASE = `http://127.0.0.1:${PORT}`;
+const EXTERNAL_BASE = process.env.SMOKE_BASE_URL;
+const BASE = (EXTERNAL_BASE ?? `http://127.0.0.1:${PORT}`).replace(/\/$/, "");
 const env = await readEnvFile();
 
 const RESUME = `Priya Raman
@@ -113,12 +114,14 @@ async function postTurn(assessmentId, cookie, payload) {
 
 let server;
 try {
-  server = spawn(process.execPath, ["node_modules/next/dist/bin/next", "start", "-p", String(PORT)], {
-    env: { ...process.env, NODE_ENV: "production" },
-    stdio: ["ignore", "pipe", "pipe"],
-  });
-  server.stdout.on("data", () => {});
-  server.stderr.on("data", (chunk) => process.stderr.write(chunk));
+  if (!EXTERNAL_BASE) {
+    server = spawn(process.execPath, ["node_modules/next/dist/bin/next", "start", "-p", String(PORT)], {
+      env: { ...process.env, NODE_ENV: "production" },
+      stdio: ["ignore", "pipe", "pipe"],
+    });
+    server.stdout.on("data", () => {});
+    server.stderr.on("data", (chunk) => process.stderr.write(chunk));
+  }
 
   await waitForServer();
   log("server ready", BASE);

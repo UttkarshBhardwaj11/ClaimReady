@@ -10,7 +10,7 @@ It is a practice and coaching tool, **not** an employment verification, backgrou
 
 ## Live app
 
-- Production: _set after the Vercel deploy_
+- Production: [claimready-two.vercel.app](https://claimready-two.vercel.app)
 - Stack: Next.js 16 (App Router) · React 19 · TypeScript · Neon Postgres · Vercel
 - AI: optional Google Gemini (server-side key). Without a key the app runs a deterministic offline engine with the same product loop.
 
