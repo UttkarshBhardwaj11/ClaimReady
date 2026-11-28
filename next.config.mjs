@@ -1,7 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
-  serverExternalPackages: ["pdf-parse", "mammoth", "pg"],
+  serverExternalPackages: ["unpdf", "mammoth", "pg"],
 };
 
 export default nextConfig;

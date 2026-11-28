@@ -22,9 +22,10 @@ export async function parseResumeFile(
 
   if (mime.includes("pdf") || lower.endsWith(".pdf")) {
     try {
-      const mod = await import("pdf-parse/lib/pdf-parse.js");
-      const result = await mod.default(buffer);
-      const text = normalizeWhitespace(result.text ?? "");
+      const { extractText, getDocumentProxy } = await import("unpdf");
+      const pdf = await getDocumentProxy(new Uint8Array(buffer));
+      const extracted = await extractText(pdf, { mergePages: true });
+      const text = normalizeWhitespace(extracted.text ?? "");
       if (text.length < 40) {
         throw new ResumeParseError("We could not read text from that PDF. It may be a scan — paste the text instead.");
       }
